@@ -39,6 +39,8 @@ class CustomBuildHook(BuildHookInterface):
             # Linux or other - no binaries available
             return
         
+        build_data["pure_python"] = False
+
         # Copy files to anki_audio directory
         dst_dir = Path(self.root) / "anki_audio"
         dst_dir.mkdir(exist_ok=True)
